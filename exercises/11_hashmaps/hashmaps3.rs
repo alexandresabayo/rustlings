@@ -32,6 +32,42 @@ fn build_scores_table(results: &str) -> HashMap<&str, TeamScores> {
         // conceded by team 2. Similarly, goals scored by team 2 will be the
         // number of goals conceded by team 1.
 
+        let team_score_1 = TeamScores {
+            goals_scored: team_1_score,
+            goals_conceded: team_2_score
+        };
+
+        let team_score_2 = TeamScores {
+            goals_scored: team_2_score,
+            goals_conceded: team_1_score
+        };
+
+        if scores.contains_key(&team_1_name) {
+            scores.insert(team_1_name, TeamScores {
+                goals_scored: scores.get(&team_1_name).unwrap().goals_scored + team_1_score,
+                goals_conceded: scores.get(&team_1_name).unwrap().goals_conceded + team_2_score                
+            });
+        } else {
+            scores.insert(team_1_name, team_score_1);
+        }
+
+        if scores.contains_key(&team_2_name) {
+            scores.insert(team_2_name, TeamScores {
+                goals_scored: scores.get(&team_2_name).unwrap().goals_scored + team_2_score,
+                goals_conceded: scores.get(&team_2_name).unwrap().goals_conceded + team_1_score            
+            });
+        } else {
+            scores.insert(team_2_name, team_score_2);
+        }
+
+        // // Version idiomatique : 
+        // let team_1 = scores.entry(team_1_name).or_default();
+        // team_1.goals_scored += team_1_score;
+        // team_1.goals_conceded += team_2_score;
+
+        // let team_2 = scores.entry(team_2_name).or_default();
+        // team_2.goals_scored += team_2_score;
+        // team_2.goals_conceded += team_1_score;
 
     }
 
